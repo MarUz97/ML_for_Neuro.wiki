@@ -12,4 +12,4 @@ En el siguiente ejemplo, podemos ver un *elbow plot* generado a partir de la ine
 
 ![imagen](https://user-images.githubusercontent.com/89985268/159252513-bb24ce96-4f5d-4421-8f4c-f8f2d868f439.png)
 
-Como se puede observar, la cantidad de información explicada va decreciendo conforme aumentamos la cantidad de grupos. Cuando la cantidad de grupos alcanza el valor de 4, la caída deja de ser lineal, y se vuelve más pronunciada. Es en ese *codo* donde podemos decir que, si continuamos dividiendo nuestros *clusters*, no obtendremos más información que actualmente, y que, por lo tanto, 4 grupos son la cantidad de grupos óptima para este *dataset*. 
+Como se puede observar, la cantidad de información explicada va decreciendo conforme aumentamos la cantidad de grupos. Cuando la cantidad de grupos alcanza el valor de 4, hay un cambio brusco en la caída del valor de la inercia interna de los grupos. Es en ese *codo* donde podemos decir que, si continuamos dividiendo nuestros *clusters*, no obtendremos más información que actualmente, y que, por lo tanto, 4 grupos son la cantidad de grupos óptima para este *dataset*. 
