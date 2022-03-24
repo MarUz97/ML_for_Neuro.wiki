@@ -1,6 +1,6 @@
 Uno de los primeros pasos a la hora de elaborar un análisis de aprendizaje no supervisado es considerar, dentro de nuestros datos, cuantos grupos, preliminarmente, tenemos; es decir, de dividirse de alguna manera, de poder considerar que nuestros datos tienen, dentro de de su naturaleza, una medida de agrupación interna, ¿Cuántos grupos vamos a encontrar? ¿Cuál es la medida de precisión del modelo en referente a dichos grupos?
 
-Existen numerosas formas de responder a esta pregunta: mediante el cálculo de la suma de las distancias cuadradas dentro de cada *cluster* (*Sum of Squared within*, SSW) y fuera de los mismos (*Sum of Squared between*, SSB); mediante índices como el de Calinksi-Harabasz (CH) o el de Davies-Bouldin (DB), etc. En nuestro caso, nos centraremos en dos medidas muy utilizadas y referenciadas dentro de la literatura: el método de *elbow plot*, que utiliza la SSW como medida de lo compacto que son los grupos determinados; y el coeficiente de Silueta, un indicador de la cohesión y la separación entre grupos que permite reconocer la información explicada por los diferentes números de grupos. 
+Existen numerosas formas de responder a esta pregunta: mediante el cálculo de la suma de las distancias cuadradas dentro de cada *cluster* (*Sum of Squared within*, SSW) y fuera de los mismos (*Sum of Squared between*, SSB); mediante índices como el de Calinksi-Harabasz (CH) o el de Davies-Bouldin (DB), etc. En nuestro caso, nos centraremos en dos medidas muy utilizadas y referenciadas dentro de la literatura: el método de *elbow plot*, que utiliza la SSW como medida de lo compacto que son los grupos determinados; y el coeficiente de *Silhouette*, un indicador de la cohesión y la separación entre grupos que permite reconocer la información explicada por los diferentes números de grupos. 
 
 ## *Elbow Plot*
 
@@ -24,7 +24,7 @@ El siguiente ejemplo utiliza el mismo *dataset* que el anterior (de hecho, voy a
 
 ![sillhouette_ejemplo](https://user-images.githubusercontent.com/89985268/159885951-add7f531-8a25-4d01-97da-74fb3f014c66.png)
 
-Como vemos, el valor máximo de Silhouette se encuentra en dos grupos. En el caso de que utilizaramos *dataset* más variados, con menos cohesión entre los datos y con más distancia entre ellos, el valor de Silhouette aumentaría y tendríamos más grupos como valor óptimo. 
+Como vemos, el valor máximo de *Silhouette* se encuentra en dos grupos. En el caso de que utilizaramos *dataset* más variados, con menos cohesión entre los datos y con más distancia entre ellos, el valor de *Silhouette* aumentaría y tendríamos más grupos como valor óptimo. 
 
 ## Otras métricas:
 ### Coeficiente de *Calinski-Harabasz*
@@ -37,3 +37,4 @@ Este coeficiente es mucho más recomendable cuando el *dataset* que se utiliza e
 
 Al igual que ocurría con el coeficiente de *Silhouette*, el número óptimo de grupos que obtenemos es dos. En este caso, sin embargo, la diferencia del evaluador entre dos y tres grupos es mayor que en *Silhouette*; probablemente, en este caso, el valor de la cohesión intragrupal explique mejor la formación de los clusters que la distancia entre grupos. 
 
+### Coeficiente de *Davies-Bouldin*
