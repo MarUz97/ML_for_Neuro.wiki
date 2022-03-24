@@ -4,7 +4,7 @@ Existen numerosas formas de responder a esta pregunta: mediante el cálculo de l
 
 ### *Elbow Plot*
 
-Convencionalmente, esta métrica ha sido utilizada como medida de la optimización de un modelo de agrupación concreto. Este heurístico es usado, pues, para determinar el número óptimo de grupos que se pueden formar dentro de un *dataset* determinado mediante la representación de la varianza explicada por cada número de grupos (tras iterar un modelo en diversos números de grupos determinados). Muy relacionado con los métodos de reducción de las dimensiones en un *dataset* (como el PCA), este método utiliza el *codo* generado en algún punto de dicha representación para reconocer cuál es la cantidad de grupos que más información aporta al computo general. A partir de dicho punto, la cantidad de información que nos aportan los nuevos grupos, los grupos extra, es tan pequeña que es insignificante, y por lo tanto no tiene sentido seguir separando los grupos entre sí. 
+Convencionalmente, esta métrica ha sido utilizada como medida de la optimización de un modelo de agrupación concreto. Este heurístico es usado, pues, para determinar el número óptimo de grupos que se pueden formar dentro de un *dataset* determinado mediante la representación de la varianza explicada por cada número de grupos (tras iterar un modelo en diversos números de grupos determinados). Muy relacionado con los métodos de reducción de las dimensiones en un *dataset* (como el PCA), este método utiliza el *codo* representado para reconocer cuál es la cantidad de grupos que más información aporta al computo general. A partir de dicho punto, la cantidad de información que nos aportan los nuevos grupos, los grupos extra, es tan pequeña que es insignificante, y por lo tanto no tiene sentido seguir separando los grupos entre sí. 
 
 La intuición detrás de este análisis es que, aunque podamos pensar que a mayor cantidad de grupos, más información podemos tener (hasta que tengamos N grupos, donde N es el número de datos individuales que tenemos en el *dataset*), si continuáramos reduciendo nuestros *clusters* para obtener más grupos, el modelo estaría *"over-fitteado"*, es decir, no sería generalizable y estaría sesgado a dicho *dataset*. 
 
@@ -14,4 +14,14 @@ En el siguiente ejemplo, podemos ver un *elbow plot* generado a partir de la ine
 
 Como se puede observar, la cantidad de información explicada va decreciendo conforme aumentamos la cantidad de grupos. Cuando la cantidad de grupos alcanza el valor de 4, hay un cambio brusco en la caída del valor de la inercia interna de los grupos. Es en ese *codo* donde podemos decir que, si continuamos dividiendo nuestros *clusters*, no obtendremos más información que actualmente, y que, por lo tanto, 4 grupos son la cantidad de grupos óptima para este *dataset*. 
 
+### Coeficiente de Silhouette 
 
+Esta métrica representa una medida intermedia de la cohesión y la separación entre grupos, validando los grupos por su consistencia, tanto interna como externa (dentro de la agrupación como entre agrupaciones). Es una medida de cuánto se parecen los grupos entre sí, tanto entre los elementos dentro del grupo (cuánto de similares son los puntos dentro de la agrupación; la cohesión del grupo) como entre los grupos *per se* (cuánto de diferentes son los grupos entre sí; la distancia entre grupos). 
+
+Pese a que es una medida de la eficacia de las agrupaciones, de cuanto de óptimos son los grupos a medida que reduces su tamaño, es flexible a la hora de ser utilizada: puedes bajar en el valor de dicho coeficiente para, a costa de perder cierta generalización y universalidad, ganar más información relativa a tu problema *biológico* o específico. Además, esta métrica, comúnmente utilizada, es una de las más generales que podemos encontrar, pues evalua las dos características más importantes entre grupos: la cohesión del grupo y la distancia entre grupos. 
+
+El siguiente ejemplo utiliza el mismo *dataset* que el anterior (de hecho, voy a utilizar el mismo *dataset* para todos los ejemplos).
+
+![sillhouette_ejemplo](https://user-images.githubusercontent.com/89985268/159885288-4573a3f3-d5d8-4b55-a3ca-f291d182c39f.png)
+
+Como vemos, el valor máximo de Silhouette se encuentra en dos grupos. En el caso de que utilizaramos *dataset* más variados, con menos cohesión entre los datos y con más distancia entre ellos, el valor de Silhouette aumentaría y tendríamos más grupos como valor óptimo. 
