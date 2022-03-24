@@ -38,3 +38,9 @@ Este coeficiente es mucho más recomendable cuando el *dataset* que se utiliza e
 Al igual que ocurría con el coeficiente de *Silhouette*, el número óptimo de grupos que obtenemos es dos. En este caso, sin embargo, la diferencia del evaluador entre dos y tres grupos es mayor que en *Silhouette*; probablemente, en este caso, el valor de la cohesión intragrupal explique mejor la formación de los clusters que la distancia entre grupos. 
 
 ### Coeficiente de *Davies-Bouldin*
+
+Este coeficiente se utiliza con *datasets* muy dispersos, donde la cohesión intragrupal es baja, pero las distancias entre grupos explica el por qué los *clusters* se forman. Esto es así porque evalua el número de grupos por la distancia entre los diferentes puntos de un *cluster* con su centroide y con los centroides del resto de grupos. Así, dicho ratio evalua que los grupos que se forman están lo suficientemente lejos o cerca como para formar, o no, parte del mismo grupo. De la manera en la que el ratio está definida, a mayor valor de este coeficiente, menor calidad del grupo; es decir, cuanto más alto este grupo, más distancia hay entre los grupos generados y más dispersión hay entre los datos, y por lo tanto, menos calidad en la información explicada con los grupos formados. En este coeficiente en particular, y a diferencia del resto, buscamos el menor valor posible. 
+
+![DB_ejemplo](https://user-images.githubusercontent.com/89985268/159889724-1dfa9297-a127-4872-bd90-8c76643f67a1.png)
+
+Como dijimos antes, probablemente este *dataset* este muy acotado o tenga poca dispersión entre puntos. Es por esto que la cantidad de grupos que este coeficiente considera óptimo es mayor que con los otros coeficientes. Para este coeficiente, necesitamos aumentar la cantidad de grupos para poder explicar, en la mayor medida, el modo en que el *dataset* se distribuye. 
