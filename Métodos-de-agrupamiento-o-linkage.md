@@ -29,3 +29,5 @@ Quizá el más sofisticado de todos estos métodos, utiliza el algoritmo de vari
 ***
 
 **Recomendación**: los métodos *centroid*, *median* y *Ward* no funcionan con ninguna distancia que no sea euclídea, por utilizar medidas espaciales dentro del algoritmo. El resto si permite cambiar de medida de distancia. El método *Ward* es el más completo, pero hay que tener en cuenta la carga computacional. Para todo lo demás, considerar utilizar los métodos *single* (por ser el más sencillo computacionalmente y el que de manera directa más información te puede dar.  Suele ser útil para explorar los datos de manera preliminar) y *average* (permite evitar el efecto de *outliers* sin tener que depender de métodos tan generalistas como el *complete*). 
+   
+                                                                                        Marcos U. 
