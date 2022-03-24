@@ -2,7 +2,7 @@ Uno de los primeros pasos a la hora de elaborar un análisis de aprendizaje no s
 
 Existen numerosas formas de responder a esta pregunta: mediante el cálculo de la suma de las distancias cuadradas dentro de cada *cluster* (*Sum of Squared within*, SSW) y fuera de los mismos (*Sum of Squared between*, SSB); mediante índices como el de Calinksi-Harabasz (CH) o el de Davies-Bouldin (DB), etc. En nuestro caso, nos centraremos en dos medidas muy utilizadas y referenciadas dentro de la literatura: el método de *elbow plot*, que utiliza la SSW como medida de lo compacto que son los grupos determinados; y el coeficiente de Silueta, un indicador de la cohesión y la separación entre grupos que permite reconocer la información explicada por los diferentes números de grupos. 
 
-### *Elbow Plot*
+## *Elbow Plot*
 
 Convencionalmente, esta métrica ha sido utilizada como medida de la optimización de un modelo de agrupación concreto. Este heurístico es usado, pues, para determinar el número óptimo de grupos que se pueden formar dentro de un *dataset* determinado mediante la representación de la varianza explicada por cada número de grupos (tras iterar un modelo en diversos números de grupos determinados). Muy relacionado con los métodos de reducción de las dimensiones en un *dataset* (como el PCA), este método utiliza el *codo* representado para reconocer cuál es la cantidad de grupos que más información aporta al computo general. A partir de dicho punto, la cantidad de información que nos aportan los nuevos grupos, los grupos extra, es tan pequeña que es insignificante, y por lo tanto no tiene sentido seguir separando los grupos entre sí. 
 
@@ -14,7 +14,7 @@ En el siguiente ejemplo, podemos ver un *elbow plot* generado a partir de la ine
 
 Como se puede observar, la cantidad de información explicada va decreciendo conforme aumentamos la cantidad de grupos. Cuando la cantidad de grupos alcanza el valor de 4, hay un cambio brusco en la caída del valor de la inercia interna de los grupos. Es en ese *codo* donde podemos decir que, si continuamos dividiendo nuestros *clusters*, no obtendremos más información que actualmente, y que, por lo tanto, 4 grupos son la cantidad de grupos óptima para este *dataset*. 
 
-### Coeficiente de *Silhouette*
+## Coeficiente de *Silhouette*
 
 Esta métrica representa una medida intermedia de la cohesión y la separación entre grupos, validando los grupos por su consistencia, tanto interna como externa (dentro de la agrupación como entre agrupaciones). Es una medida de cuánto se parecen los grupos entre sí, tanto entre los elementos dentro del grupo (cuánto de similares son los puntos dentro de la agrupación; la cohesión del grupo) como entre los grupos *per se* (cuánto de diferentes son los grupos entre sí; la distancia entre grupos). 
 
@@ -26,6 +26,14 @@ El siguiente ejemplo utiliza el mismo *dataset* que el anterior (de hecho, voy a
 
 Como vemos, el valor máximo de Silhouette se encuentra en dos grupos. En el caso de que utilizaramos *dataset* más variados, con menos cohesión entre los datos y con más distancia entre ellos, el valor de Silhouette aumentaría y tendríamos más grupos como valor óptimo. 
 
-### Otras métricas:
-## Coeficiente de *Calinski-Harabasz*
+## Otras métricas:
+### Coeficiente de *Calinski-Harabasz*
+
+Mientras que el coeficiente de Silhouette mide tanto la distancia como la cohesión entre grupos, este coeficiente se centra de manera más concreta en la cohesión dentro del grupo, midiendo el ratio entre la dispersión intragrupal y la dispersión entre grupos; de este modo, evalua cuanto de parecidos son los puntos que se encuentran dentro del mismo grupo entre sí en comparación con los puntos del resto de grupos (independientemente de la distancia que los separe). Es también llamado *criterio del ratio de varianza* por ser una buena medida de la relación entre la varianza de un número concreto de grupos y el siguiente número de grupos. 
+
+Este coeficiente es mucho más recomendable cuando el *dataset* que se utiliza está acotado a unos límites muy definidos y acotados. Los *datasets* con poca dispersión suelen tender a tener grupos solapados entre sí, con lo que medir la distancia entre grupo suele penalizar el evaluar. Sin embargo, el coeficiente de *Calinski-Harabasz*, al no tener en consideración la distancia entre grupos, no se ve perjudicado. 
+
+![CH_ejemplo](https://user-images.githubusercontent.com/89985268/159887641-be5dfce2-f294-4396-ac75-749bcea30b7f.png)
+
+Al igual que ocurría con el coeficiente de *Silhouette*, el número óptimo de grupos que obtenemos es dos. En este caso, sin embargo, la diferencia del evaluador entre dos y tres grupos es mayor que en *Silhouette*; probablemente, en este caso, el valor de la cohesión intragrupal explique mejor la formación de los clusters que la distancia entre grupos. 
 
