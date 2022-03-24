@@ -1,4 +1,4 @@
-Después de pre-procesar los datos y de correlacionarlos entre sí, llega la hora de agruparlos en *clusters*. A la hora de producir el *linkage* o enlace entre elementos para ir conglomerándolos, tenemos que tener en cuenta la distancia entre ellos. Esta distancia puede ser medida de diferentes formas. 
+Después de pre-procesar los datos y de correlacionarlos entre sí, llega la hora de agruparlos en *clusters*. A la hora de producir el *linkage* o enlace entre elementos para ir conglomerándolos, tenemos que tener en cuenta la distancia entre ellos. Esta distancia puede ser medida de diferentes formas. Existen un número elevado de distancias que se pueden utilizar, pero nombraré las más comunes:
 
 ### Distancia euclídea
 
