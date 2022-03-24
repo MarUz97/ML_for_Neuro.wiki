@@ -14,7 +14,7 @@ En el siguiente ejemplo, podemos ver un *elbow plot* generado a partir de la ine
 
 Como se puede observar, la cantidad de información explicada va decreciendo conforme aumentamos la cantidad de grupos. Cuando la cantidad de grupos alcanza el valor de 4, hay un cambio brusco en la caída del valor de la inercia interna de los grupos. Es en ese *codo* donde podemos decir que, si continuamos dividiendo nuestros *clusters*, no obtendremos más información que actualmente, y que, por lo tanto, 4 grupos son la cantidad de grupos óptima para este *dataset*. 
 
-### Coeficiente de Silhouette 
+### Coeficiente de *Silhouette*
 
 Esta métrica representa una medida intermedia de la cohesión y la separación entre grupos, validando los grupos por su consistencia, tanto interna como externa (dentro de la agrupación como entre agrupaciones). Es una medida de cuánto se parecen los grupos entre sí, tanto entre los elementos dentro del grupo (cuánto de similares son los puntos dentro de la agrupación; la cohesión del grupo) como entre los grupos *per se* (cuánto de diferentes son los grupos entre sí; la distancia entre grupos). 
 
@@ -25,3 +25,7 @@ El siguiente ejemplo utiliza el mismo *dataset* que el anterior (de hecho, voy a
 ![sillhouette_ejemplo](https://user-images.githubusercontent.com/89985268/159885951-add7f531-8a25-4d01-97da-74fb3f014c66.png)
 
 Como vemos, el valor máximo de Silhouette se encuentra en dos grupos. En el caso de que utilizaramos *dataset* más variados, con menos cohesión entre los datos y con más distancia entre ellos, el valor de Silhouette aumentaría y tendríamos más grupos como valor óptimo. 
+
+### Otras métricas:
+## Coeficiente de *Calinski-Harabasz*
+
