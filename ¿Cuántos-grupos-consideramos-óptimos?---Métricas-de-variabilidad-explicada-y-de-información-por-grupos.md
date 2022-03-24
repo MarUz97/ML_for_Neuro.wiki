@@ -22,6 +22,6 @@ Pese a que es una medida de la eficacia de las agrupaciones, de cuanto de óptim
 
 El siguiente ejemplo utiliza el mismo *dataset* que el anterior (de hecho, voy a utilizar el mismo *dataset* para todos los ejemplos).
 
-![sillhouette_ejemplo](https://user-images.githubusercontent.com/89985268/159885288-4573a3f3-d5d8-4b55-a3ca-f291d182c39f.png)
+![sillhouette_ejemplo](https://user-images.githubusercontent.com/89985268/159885951-add7f531-8a25-4d01-97da-74fb3f014c66.png)
 
 Como vemos, el valor máximo de Silhouette se encuentra en dos grupos. En el caso de que utilizaramos *dataset* más variados, con menos cohesión entre los datos y con más distancia entre ellos, el valor de Silhouette aumentaría y tendríamos más grupos como valor óptimo. 
