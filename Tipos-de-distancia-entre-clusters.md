@@ -19,3 +19,5 @@ Esta distancia, o métrica máxima, es la distancia entre dos puntos, definida e
 ***
 
 **Recomendación**: utilizar siempre la distancia euclídea, porque la mayoría de los métodos de enlazado utilizan esta distancia. Si se quisiera utilizar otras, sería reconociendo que solamente se podrán utilizar una mínima parte de los métodos de *linkage*. 
+
+                                                                                            Marcos U. 
