@@ -49,4 +49,4 @@ Como dijimos antes, probablemente este *dataset* este muy acotado o tenga poca d
 
 A diferencia de otras técnicas de Aprendizaje Supervisado, en este caso, la métrica que utilicemos va a depender del *dataset* que manejemos. Así, para *datasets* muy dispersos una métrica será más óptima que otra; mientras que para *datasets* más acotados, menos dispersos, encontraremos en una métrica en concreto la más adecuada. En general, la medida de la varianza explicada y representada en un *elbow plot* suele ser una manera relativamente fiable de comprender el número óptimo de grupos. Sin embargo, utilizar las características internas y externas de los datos para formar el número adecuado de grupos también puede ser útil. Pero ninguna métrica es mejor que las demás, simplemente explican cosas diferentes. 
 
-                                                                                                                                         Marcos U. 
+                                                                                                              Marcos U. 
