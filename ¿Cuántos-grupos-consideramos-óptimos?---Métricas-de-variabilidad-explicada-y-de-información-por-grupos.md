@@ -44,3 +44,9 @@ Este coeficiente se utiliza con *datasets* muy dispersos, donde la cohesión int
 ![DB_ejemplo](https://user-images.githubusercontent.com/89985268/159889724-1dfa9297-a127-4872-bd90-8c76643f67a1.png)
 
 Como dijimos antes, probablemente este *dataset* este muy acotado o tenga poca dispersión entre puntos. Es por esto que la cantidad de grupos que este coeficiente considera óptimo es mayor que con los otros coeficientes. Para este coeficiente, necesitamos aumentar la cantidad de grupos para poder explicar, en la mayor medida, el modo en que el *dataset* se distribuye. 
+
+***
+
+A diferencia de otras técnicas de Aprendizaje Supervisado, en este caso, la métrica que utilicemos va a depender del *dataset* que manejemos. Así, para *datasets* muy dispersos una métrica será más óptima que otra; mientras que para *datasets* más acotados, menos dispersos, encontraremos en una métrica en concreto la más adecuada. En general, la medida de la varianza explicada y representada en un *elbow plot* suele ser una manera relativamente fiable de comprender el número óptimo de grupos. Sin embargo, utilizar las características internas y externas de los datos para formar el número adecuado de grupos también puede ser útil. Pero ninguna métrica es mejor que las demás, simplemente explican cosas diferentes. 
+
+                                                                                                                                         Marcos U. 
